@@ -1,0 +1,17 @@
+﻿# 依赖
+node_modules/
+
+# 构建产物
+dist/
+*.tsbuildinfo
+
+# 编辑器与本地截图
+.vscode/
+.screenshots/
+
+# 环境变量
+.env
+.env.local
+
+# 另一份独立搭建的骨架项目，不属于本仓库主体
+ai-mianjing/
