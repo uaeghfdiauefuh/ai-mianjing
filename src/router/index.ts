@@ -1,4 +1,9 @@
-import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
+import {
+  createRouter,
+  createWebHistory,
+  createWebHashHistory,
+  type RouteRecordRaw,
+} from 'vue-router'
 import { userStore } from '@/stores/user'
 
 const routes: RouteRecordRaw[] = [
@@ -55,7 +60,10 @@ const routes: RouteRecordRaw[] = [
 ]
 
 const router = createRouter({
-  history: createWebHistory(),
+  // 静态托管（无后端、无 SPA 回退）时改用 hash 模式，刷新页面不会 404；
+  // 正常开发与部署仍使用 history 模式，行为不变。
+  history:
+    import.meta.env.VITE_DEMO === '1' ? createWebHashHistory() : createWebHistory(),
   routes,
 })
 

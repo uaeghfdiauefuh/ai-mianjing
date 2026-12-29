@@ -96,6 +96,16 @@ powershell -ExecutionPolicy Bypass -File .\test.ps1
 - `secret` 为示例硬编码值，实际项目应通过环境变量 `SESSION_SECRET` 注入。
 - 前端交互数据保存在浏览器 `localStorage`，仅用于演示，不与其他用户同步。
 
+## 在线演示版（纯静态，可选）
+
+项目需要 Express 提供认证接口，直接把 `dist` 丢到静态托管上登录会失败。仓库另提供一份演示构建：认证改为浏览器本地实现，路由切换 hash 模式，资源用相对路径，可部署到 AtomGit Pages 这类纯静态环境。
+
+```powershell
+npm run build:demo   # 产物在 dist-demo/，提交到 pages 分支即可发布
+```
+
+演示版内置账号 `demo / 123456`，也可自行注册；账号与登录态存在 `localStorage`，仅供界面演示，不具备安全性。真实认证请使用 `npm start` + `npm run dev` 那套。
+
 ## 项目文档
 
 - `docs/AI面经-项目说明文档.docx`：项目说明文档，含功能概览、技术栈、目录结构、接口与状态码、运行与测试、已知限制，以及 18 个常见答辩问题的解答。
