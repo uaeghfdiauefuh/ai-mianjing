@@ -74,14 +74,15 @@ async function requestImpl<T>(
 }
 
 export interface RequestFn {
-  <T>(url: string, options?: RequestOptions): Promise<T>
-  get<T>(
+  // 未显式指定泛型时默认 any，与 axios 调用体验保持一致
+  <T = any>(url: string, options?: RequestOptions): Promise<T>
+  get<T = any>(
     url: string,
     options?: Omit<RequestOptions, 'method' | 'body'>
   ): Promise<T>
-  post<T>(url: string, body?: unknown, options?: RequestOptions): Promise<T>
-  put<T>(url: string, body?: unknown, options?: RequestOptions): Promise<T>
-  delete<T>(url: string, options?: RequestOptions): Promise<T>
+  post<T = any>(url: string, body?: unknown, options?: RequestOptions): Promise<T>
+  put<T = any>(url: string, body?: unknown, options?: RequestOptions): Promise<T>
+  delete<T = any>(url: string, options?: RequestOptions): Promise<T>
 }
 
 const request = requestImpl as RequestFn
