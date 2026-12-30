@@ -51,6 +51,12 @@ const routes: RouteRecordRaw[] = [
     ],
   },
   {
+    path: '/post/new',
+    name: 'PostEdit',
+    component: () => import('@/views/PostEditView.vue'),
+    meta: { title: '发布面经' },
+  },
+  {
     path: '/article/:id?',
     name: 'Article',
     component: () => import('@/views/ArticleView.vue'),

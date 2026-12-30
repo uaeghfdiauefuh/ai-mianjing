@@ -77,6 +77,12 @@ function formatTime(time: number) {
 
     <van-cell-group inset class="menu-group">
       <van-cell
+        title="我要发帖"
+        icon="edit"
+        is-link
+        @click="router.push('/post/new')"
+      />
+      <van-cell
         title="我的收藏"
         icon="star-o"
         is-link

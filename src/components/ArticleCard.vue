@@ -49,7 +49,7 @@ function onFavorite(event: Event) {
       </span>
       <span class="stat">
         <van-icon name="chat-o" />
-        {{ article.comments }}
+        {{ articleStore.displayComments(article) }}
       </span>
 
       <span

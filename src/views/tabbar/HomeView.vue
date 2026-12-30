@@ -1,9 +1,15 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useRouter } from 'vue-router'
 import ArticleCard from '@/components/ArticleCard.vue'
 import { articleStore } from '@/stores/article'
 
+const router = useRouter()
 const list = computed(() => articleStore.currentList)
+
+function goPost() {
+  router.push('/post/new')
+}
 </script>
 
 <template>
@@ -25,7 +31,14 @@ const list = computed(() => articleStore.currentList)
           最新
         </span>
       </div>
-      <span class="brand">面经</span>
+
+      <div class="top-actions">
+        <span class="post-entry" @click="goPost">
+          <van-icon name="edit" />
+          发帖
+        </span>
+        <span class="brand">面经</span>
+      </div>
     </header>
 
     <ArticleCard v-for="article in list" :key="article.id" :article="article" />
@@ -81,6 +94,25 @@ const list = computed(() => articleStore.currentList)
   height: 3px;
   border-radius: 2px;
   background: #ff7a1a;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.post-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #fff1e6;
+  color: #ff7a1a;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .brand {

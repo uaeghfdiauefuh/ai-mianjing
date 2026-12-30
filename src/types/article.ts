@@ -20,3 +20,22 @@ export interface Article {
 }
 
 export type HomeTab = 'recommend' | 'latest'
+
+/** 文章评论 */
+export interface Comment {
+  id: number
+  articleId: number
+  author: string
+  content: string
+  /** 发布时间戳（毫秒） */
+  createdAt: number
+}
+
+/** 发帖表单数据 */
+export interface PostCreateInput {
+  title: string
+  company: string
+  category: string
+  summary?: string
+  content: string
+}
